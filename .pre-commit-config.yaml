@@ -1,32 +1,24 @@
 repos:
-  - repo: local
+  # Official hook (golang): pinned for a compatible go.mod (see trufflehog release notes).
+  - repo: https://github.com/trufflesecurity/trufflehog
+    rev: v3.80.0
     hooks:
       - id: trufflehog
-        name: TruffleHog
-        description: >
-          Block only verified leaks locally. This repo ships intentional
-          unverified demo secrets; use `trufflehog git file://.` without
-          --only-verified for a full workshop scan. --no-update avoids the
-          self-updater failing under pre-commit.
-        entry: bash -c 'trufflehog git file://. --since-commit HEAD --only-verified --fail --no-update'
-        # Docker alternative:
-        # entry: bash -c 'docker run --rm -v "$(pwd):/workdir" -i trufflesecurity/trufflehog:latest git file:///workdir --since-commit HEAD --only-verified --fail --no-update'
-        language: system
-        stages: [pre-commit, pre-push]
+        args: [--no-update]
 
   - repo: https://github.com/PyCQA/flake8
     rev: 7.1.1
     hooks:
-     - id: flake8
-       args: [--max-line-length=100]
+      - id: flake8
+        args: [--max-line-length=100]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
-     - id: trailing-whitespace
-     - id: end-of-file-fixer
-     - id: check-yaml
-     - id: check-added-large-files
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
 
   - repo: local
     hooks:
