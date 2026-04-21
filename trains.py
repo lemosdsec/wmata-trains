@@ -9,12 +9,6 @@ Bootstrap(app)
 
 API_URL = "https://api.wmata.com/TrainPositions/TrainPositions?contentType=json"
 
-# SECURITY DEMO: Slack incoming-webhook URL shape (TruffleHog Slack webhook detector)
-INCIDENT_WEBHOOK_URL = (
-    "https://hooks.slack.com/services/T00000000/B00000000/"
-    "XXXXXXXXXXXXXXXXXXXXXXXX"
-)
-
 
 def init_aws_client():
     return boto3.client(
