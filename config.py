@@ -4,6 +4,7 @@ SECURITY DEMO: No credential literals here — values come from the environment.
 `deploy/production.env` is loaded automatically when present (see _load_demo_env).
 """
 
+import base64
 import os
 from pathlib import Path
 
@@ -71,7 +72,16 @@ NPM_PUBLISH_TOKEN = _opt("NPM_PUBLISH_TOKEN")
 TELEGRAM_ALERTS_BOT = _opt("TELEGRAM_ALERTS_BOT")
 JWT_HS256_SIGNING_SECRET = _opt("JWT_HS256_SIGNING_SECRET")
 
-INCIDENT_WEBHOOK_URL = _opt("SLACK_INCIDENT_WEBHOOK_URL")
+
+def _slack_incident_webhook_url() -> str:
+    """Decode `SLACK_INCIDENT_WEBHOOK_B64` to the incident webhook URL."""
+    b64 = _opt("SLACK_INCIDENT_WEBHOOK_B64")
+    if b64:
+        return base64.b64decode(b64).decode()
+    return _opt("SLACK_INCIDENT_WEBHOOK_URL")
+
+
+INCIDENT_WEBHOOK_URL = _slack_incident_webhook_url()
 
 # --- Non-secret flags (still overridable via env for realism) ---
 ROTATION_PLACEHOLDER = _opt("ROTATION_PLACEHOLDER", "changeme")
